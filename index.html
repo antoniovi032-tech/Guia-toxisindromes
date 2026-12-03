@@ -4,6 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Guia Rápido de Toxíndromes</title>
+
+  <!-- Meta tags PWA / App Instalável -->
+  <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Guia Rápido" />
+
+  <!-- Favicon do App (Caduceu + Cápsula em fundo verde) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23139d49'/%3E%3Cstop offset='100%25' stop-color='%23045734'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='250' cy='96' r='22'/%3E%3Cpath d='M242 114h16l-3 288h-10z'/%3E%3Cpath d='M238 158c-52 0-108-22-148-50 18 32 42 54 68 64-24 2-46-2-64-10 22 26 52 44 84 48-20 4-38 4-54 0 26 22 68 32 114 20z'/%3E%3Cpath d='M262 158c52 0 108-22 148-50-18 32-42 54-68 64 24 2 46-2 64-10-22 26-52 44-84 48 20 4 38 4 54 0-26 22-68 32-114 20z'/%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='20' stroke-linecap='round' d='M218 232c-26 14-26 52 32 68 58 16 58 58 0 78-22 8-42 4-50-6'/%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='20' stroke-linecap='round' d='M282 232c26 14 26 52-32 68-58 16-58 58 0 78 22 8 42 4 50-6'/%3E%3C/g%3E%3Cg transform='translate(352 390) rotate(-42)'%3E%3Crect x='-96' y='-46' width='192' height='92' rx='46' fill='%23045232'/%3E%3Crect x='-84' y='-34' width='168' height='68' rx='34' fill='%23ffffff'/%3E%3Cpath d='M0-34h50a34 34 0 010 68H0z' fill='%23fcd34d'/%3E%3Crect x='-4' y='-34' width='8' height='68' fill='%23045232'/%3E%3Cline x1='-64' y1='10' x2='-24' y2='10' stroke='%23d1fae5' stroke-width='8' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"
+  />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -46,120 +61,267 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900 min-h-screen flex flex-col">
 
   <!-- Cabeçalho fixo com título, busca e filtros -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-5xl mx-auto px-4 pt-4 pb-3">
       <!-- Identidade do App -->
       <div class="flex items-center justify-between gap-3 mb-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-md shadow-blue-600/20 shrink-0">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Novo Ícone do App (usa icon-512.png se disponível, com réplica SVG fiel de fallback) -->
+          <div class="w-10 h-10 rounded-xl overflow-hidden shadow-md shadow-emerald-700/25 shrink-0 select-none bg-emerald-700">
+            <img
+              src="icon-512.png"
+              alt="Ícone Guia Rápido de Toxíndromes"
+              class="w-full h-full object-cover"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <svg class="hidden w-full h-full" viewBox="0 0 512 512" aria-hidden="true">
+              <defs>
+                <linearGradient id="appIconBgHeader" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#139d49" />
+                  <stop offset="100%" stop-color="#045734" />
+                </linearGradient>
+              </defs>
+              <rect width="512" height="512" rx="112" fill="url(#appIconBgHeader)" />
+              <g fill="#ffffff">
+                <circle cx="250" cy="96" r="22" />
+                <path d="M242 114h16l-3 288h-10z" />
+                <path d="M238 158c-52 0-108-22-148-50 18 32 42 54 68 64-24 2-46-2-64-10 22 26 52 44 84 48-20 4-38 4-54 0 26 22 68 32 114 20z" />
+                <path d="M262 158c52 0 108-22 148-50-18 32-42 54-68 64 24 2 46-2 64-10-22 26-52 44-84 48 20 4 38 4 54 0-26 22-68 32-114 20z" />
+                <path fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" d="M218 232c-26 14-26 52 32 68 58 16 58 58 0 78-22 8-42 4-50-6" />
+                <path fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" d="M282 232c26 14 26 52-32 68-58 16-58 58 0 78 22 8 42 4 50-6" />
+              </g>
+              <g transform="translate(352 390) rotate(-42)">
+                <rect x="-96" y="-46" width="192" height="92" rx="46" fill="#045232" />
+                <rect x="-84" y="-34" width="168" height="68" rx="34" fill="#ffffff" />
+                <path d="M0-34h50a34 34 0 010 68H0z" fill="#fcd34d" />
+                <rect x="-4" y="-34" width="8" height="68" fill="#045232" />
+                <line x1="-64" y1="10" x2="-24" y2="10" stroke="#d1fae5" stroke-width="8" stroke-linecap="round" />
+              </g>
             </svg>
           </div>
-          <div>
-            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-tight">
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-xl font-bold text-slate-900 tracking-tight leading-tight truncate">
               Guia Rápido de Toxíndromes
             </h1>
-            <p class="text-xs sm:text-sm text-slate-500 font-medium">
+            <p class="text-xs sm:text-sm text-slate-500 font-medium truncate">
               Consulta clínica ágil • Sinais, pupilas e manejo
             </p>
           </div>
         </div>
-        <span id="resultsCount" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-          8 toxíndromes
-        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="resultsCount" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+            8 toxíndromes
+          </span>
+          <button
+            id="installAppBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span>Instalar App</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Barra de busca -->
+      <!-- Campo de busca -->
       <div class="relative mb-3">
-        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-          </svg>
-        </div>
+        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
         <input
           id="searchInput"
           type="text"
-          placeholder="Buscar toxíndrome, sinal, agente (ex: cocaína) ou antídoto..."
-          class="w-full pl-10 pr-10 py-2.5 bg-slate-100/80 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"
           autocomplete="off"
+          placeholder="Buscar toxíndrome, sinal clínico, agente ou antídoto..."
+          class="w-full pl-11 pr-10 py-2.5 rounded-2xl bg-slate-100/90 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
         />
         <button
           id="clearSearchBtn"
           type="button"
           aria-label="Limpar busca"
-          class="hidden absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 transition-colors"
+          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors"
         >
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
       <!-- Filtros rápidos em pílulas -->
-      <div id="filterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filtros rápidos">
-        <!-- Preenchido via JS -->
+      <div id="filterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="group" aria-label="Filtros rápidos">
+        <!-- Renderizado dinamicamente via JS -->
       </div>
     </div>
   </header>
 
-  <!-- Conteúdo Principal: Grade de Cards -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5">
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <!-- Grade de Cards das Toxíndromes -->
     <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <!-- Cards renderizados dinamicamente -->
+      <!-- Cards injetados dinamicamente -->
     </div>
 
-    <!-- Estado vazio (sem resultados) -->
-    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-2xl border border-slate-200 shadow-sm mt-4">
-      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center">
-        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    <!-- Estado Vazio (quando busca/filtro não retorna resultados) -->
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-3xl border border-slate-200 shadow-sm">
+      <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
         </svg>
       </div>
-      <h2 class="text-base font-bold text-slate-800 mb-1">Nenhuma toxíndrome encontrada</h2>
-      <p class="text-sm text-slate-500 mb-4">Tente buscar por outro termo ou limpe os filtros aplicados.</p>
+      <h2 class="text-base font-bold text-slate-900 mb-1">Nenhuma toxíndrome encontrada</h2>
+      <p class="text-sm text-slate-500 mb-4 max-w-sm mx-auto">
+        Tente buscar por outro termo (ex.: miose, atropina, haldol, cocaína) ou limpe os filtros ativos.
+      </p>
       <button
         id="resetFiltersBtn"
         type="button"
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors shadow-sm"
       >
-        Limpar busca e filtros
+        Limpar filtros
       </button>
     </div>
   </main>
 
-  <!-- Rodapé discreto -->
-  <footer class="max-w-5xl w-full mx-auto px-4 py-6 text-center text-xs text-slate-400">
-    Ferramenta de apoio educacional e consulta rápida. Sempre correlacione com o quadro clínico e protocolos institucionais vigentes.
+  <!-- Rodapé sempre visível -->
+  <footer class="w-full bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-5xl mx-auto px-4 py-6 text-center space-y-2">
+      <p class="text-sm text-slate-700 leading-relaxed">
+        Criado por <strong class="font-bold text-slate-900">Antônio Vinícius</strong><br />
+        Estudante de Medicina do 9° Período da UPE - Universidade de Pernambuco Campus Garanhuns com auxílio do Google Gemini.
+      </p>
+      <p class="text-xs text-slate-500">
+        Material de consulta rápida para fins educacionais. Sempre correlacione com o quadro clínico e protocolos institucionais.
+      </p>
+      <p class="text-xs text-slate-500 pt-1">
+        Fonte de referência:
+        <a
+          href="https://ciatox.es.gov.br/Media/toxcen/Aulas/S%C3%ADndromes%20T%C3%B3xicas%20CIATox-ES%202021.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-emerald-700 hover:text-emerald-800 underline underline-offset-2 transition-colors"
+        >
+          Síndromes Tóxicas – CIATox-ES (2021)
+        </a>
+      </p>
+    </div>
   </footer>
 
-  <!-- Modal Interativo de Detalhes -->
+  <!-- Mini Modal de Instruções para Instalar App (Android / iPhone) -->
+  <div
+    id="installModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="installModalTitle"
+  >
+    <div class="animate-modal bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+      <div class="px-5 pt-5 pb-4 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl overflow-hidden shadow-sm shrink-0 bg-emerald-700">
+            <img
+              src="icon-512.png"
+              alt="Ícone Guia Rápido"
+              class="w-full h-full object-cover"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <svg class="hidden w-full h-full" viewBox="0 0 512 512" aria-hidden="true">
+              <defs>
+                <linearGradient id="appIconBgModal" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#139d49" />
+                  <stop offset="100%" stop-color="#045734" />
+                </linearGradient>
+              </defs>
+              <rect width="512" height="512" rx="112" fill="url(#appIconBgModal)" />
+              <g fill="#ffffff">
+                <circle cx="250" cy="96" r="22" />
+                <path d="M242 114h16l-3 288h-10z" />
+                <path d="M238 158c-52 0-108-22-148-50 18 32 42 54 68 64-24 2-46-2-64-10 22 26 52 44 84 48-20 4-38 4-54 0 26 22 68 32 114 20z" />
+                <path d="M262 158c52 0 108-22 148-50-18 32-42 54-68 64 24 2 46-2 64-10-22 26-52 44-84 48 20 4 38 4 54 0-26 22-68 32-114 20z" />
+                <path fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" d="M218 232c-26 14-26 52 32 68 58 16 58 58 0 78-22 8-42 4-50-6" />
+                <path fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" d="M282 232c26 14 26 52-32 68-58 16-58 58 0 78 22 8 42 4 50-6" />
+              </g>
+              <g transform="translate(352 390) rotate(-42)">
+                <rect x="-96" y="-46" width="192" height="92" rx="46" fill="#045232" />
+                <rect x="-84" y="-34" width="168" height="68" rx="34" fill="#ffffff" />
+                <path d="M0-34h50a34 34 0 010 68H0z" fill="#fcd34d" />
+                <rect x="-4" y="-34" width="8" height="68" fill="#045232" />
+                <line x1="-64" y1="10" x2="-24" y2="10" stroke="#d1fae5" stroke-width="8" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+          <div>
+            <h2 id="installModalTitle" class="text-base font-bold text-slate-900">Instalar na Tela Inicial</h2>
+            <p class="text-xs text-slate-500">Acesse o Guia Rápido como aplicativo</p>
+          </div>
+        </div>
+        <button
+          id="closeInstallModalBtn"
+          type="button"
+          aria-label="Fechar instruções"
+          class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-sm text-slate-700">
+        <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+          <p class="font-bold text-emerald-900 flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center">1</span>
+            Android (Google Chrome)
+          </p>
+          <p class="text-xs text-slate-700 leading-relaxed pl-7">
+            Toque nos <strong>três pontinhos (⋮)</strong> no canto superior direito e selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <p class="font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-slate-700 text-white text-xs flex items-center justify-center">2</span>
+            iPhone / iPad (Safari)
+          </p>
+          <p class="text-xs text-slate-700 leading-relaxed pl-7">
+            Toque no botão <strong>Compartilhar</strong> (quadrado com seta para cima) na barra inferior e toque em <strong>"Adicionar à Tela de Início"</strong>.
+          </p>
+        </div>
+      </div>
+      <div class="px-5 pb-5">
+        <button
+          id="confirmInstallModalBtn"
+          type="button"
+          class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors shadow-sm"
+        >
+          Entendi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Interativo de Detalhes da Toxíndrome -->
   <div
     id="detailModal"
-    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm p-0 sm:p-4"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm sm:p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="modalTitle"
   >
-    <!-- Container do Modal -->
-    <div
-      id="modalContent"
-      class="animate-modal bg-white w-full sm:max-w-2xl max-h-[92vh] sm:max-h-[88vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden"
-    >
-      <!-- Cabeçalho do Modal (dinâmico por cor da toxíndrome) -->
-      <div id="modalHeader" class="px-5 pt-5 pb-4 border-b border-slate-100 flex items-start justify-between gap-4 shrink-0">
-        <div class="flex items-center gap-3.5">
+    <div class="animate-modal bg-white w-full sm:max-w-2xl max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden border border-slate-200 flex flex-col">
+      <!-- Cabeçalho do Modal -->
+      <div class="px-5 pt-5 pb-4 border-b border-slate-100 flex items-start justify-between gap-3 bg-white">
+        <div class="flex items-center gap-3.5 min-w-0">
           <div id="modalIconBox" class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm">
-            <!-- Ícone SVG -->
+            <!-- Ícone SVG injetado -->
           </div>
-          <div>
+          <div class="min-w-0">
             <span id="modalBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md mb-1">
               Toxíndrome
             </span>
-            <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">
+            <h2 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">
               Nome da Toxíndrome
             </h2>
           </div>
@@ -170,17 +332,15 @@
           aria-label="Fechar detalhes"
           class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
         >
-          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <!-- Barra de Abas (Tabs) -->
-      <div class="bg-slate-50/90 border-b border-slate-200 px-3 sm:px-5 pt-2 shrink-0">
-        <div id="modalTabs" class="flex items-center gap-1 overflow-x-auto no-scrollbar" role="tablist">
-          <!-- Abas geradas via JS -->
-        </div>
+      <!-- Abas do Modal -->
+      <div id="modalTabs" class="flex items-center gap-1 px-4 pt-2 bg-slate-50 border-b border-slate-200 overflow-x-auto no-scrollbar" role="tablist">
+        <!-- Botões das abas injetados dinamicamente -->
       </div>
 
       <!-- Corpo da Aba Ativa -->
@@ -193,274 +353,246 @@
   <!-- Lógica do Aplicativo -->
   <script>
     // =========================================================================
-    // DADOS EXATOS DAS 8 TOXÍNDROMES + METADADOS VISUAIS PARA INTERFACE RICA
+    // DADOS EXATOS DAS 8 TOXÍNDROMES + METADADOS VISUAIS E SINÔNIMOS DE BUSCA
     // =========================================================================
     const TOXINDROMES = [
       {
         id: 'colinergica',
         nome: 'Colinérgica ("Molhada")',
+        subtitulo: 'Excesso de acetilcolina • Secreções intensas',
         sinaisVitais: 'Bradicardia, bradipneia / taquipneia (secreção)',
         pupilasEPele: 'Miose puntiforme; pele úmida (sudorese intensa)',
         sinaisClinicos: 'Sialorreia, broncorreia, lacrimejamento, diarreia, vômitos, fasciculações musculares e fraqueza.',
         agentes: 'Organofosforados, carbamatos ("chumbinho"), pilocarpina.',
         antidoto: 'Atropina (muscarínico) e Pralidoxima (nicotínico/organofosforados).',
-        // Metadados visuais e de filtro
-        theme: {
-          accentBg: 'bg-cyan-50',
-          accentText: 'text-cyan-700',
-          accentBorder: 'border-cyan-200',
-          bar: 'bg-cyan-500',
-          iconBg: 'bg-cyan-100 text-cyan-700',
-          badge: 'bg-cyan-100 text-cyan-800',
-          ring: 'hover:border-cyan-300',
-        },
+        resumoPupila: 'Miose puntiforme',
+        resumoPele: 'Pele úmida / sudorese',
         pupilType: 'miose',
-        pupilLabel: 'Miose puntiforme',
         skinType: 'umida',
-        skinLabel: 'Pele úmida (sudorese intensa)',
-        tags: ['miose', 'pele-umida'],
-        vitalsParsed: [
-          { label: 'Frequência Cardíaca', value: 'Bradicardia', trend: 'down', tone: 'blue' },
-          { label: 'Respiração', value: 'Bradipneia / Taquipneia (secreção)', trend: 'alert', tone: 'amber' },
-        ],
-        iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.25c0 0-6 6.75-6 11a6 6 0 0012 0c0-4.25-6-11-6-11z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 14.5a2.5 2.5 0 002.5 2.5" />
-        </svg>`,
+        tags: ['miose', 'umida'],
+        sinonimos:
+          'sludge dumbels dumbbels sindrome colinergica muscarinica nicotinica molhada inibidor da acetilcolinesterase anticolinesterasico organofosforado organo-fosforado carbamato chumbinho aldicarb aldicarbe temik malathion malationa paration parathion clorpirifos diazinon diclorvos ddvp carbofuran propoxur metomil inseticida agrotoxico pesticida raticida veneno de rato neostigmina piridostigmina mestinon fisostigmina rivastigmina donepezila galantamina sarin tabun soman vx salivacao baba secrecao catarro suor sudorese diaforese choro pupila puntiforme pupila fechada pupila pequena incontinencia urinaria incontinencia fecal colica abdominal emese nausea broncoespasmo sibilo edema pulmonar tremor fraqueza paralisia 2-pam contrathion oxima',
+        theme: {
+          badgeBg: 'bg-sky-100',
+          badgeText: 'text-sky-800',
+          iconBg: 'bg-sky-100',
+          iconText: 'text-sky-700',
+          borderHover: 'hover:border-sky-300',
+          accentBar: 'bg-sky-500',
+          tabActive: 'border-sky-600 text-sky-700 bg-white',
+        },
+        iconSvg:
+          '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.25S6 10 6 14.25a6 6 0 0012 0C18 10 12 3.25 12 3.25z"/></svg>',
       },
       {
         id: 'anticolinergica',
         nome: 'Anticolinérgica ("Seca")',
+        subtitulo: 'Bloqueio muscarínico • Quente, seca e ruborizada',
         sinaisVitais: 'Taquicardia, hipertensão leve, hipertermia',
         pupilasEPele: 'Midríase; pele quente, seca e hiperemiada',
         sinaisClinicos: 'Agitação psicomotora, delírio, alucinações, retenção urinária, redução de ruídos hidroaéreos.',
         agentes: 'Antidepressivos tricíclicos, anti-histamínicos, escopolamina, atropina, Datura.',
         antidoto: 'Suporte clínico; Fisostigmina (em casos graves selecionados).',
-        theme: {
-          accentBg: 'bg-orange-50',
-          accentText: 'text-orange-700',
-          accentBorder: 'border-orange-200',
-          bar: 'bg-orange-500',
-          iconBg: 'bg-orange-100 text-orange-700',
-          badge: 'bg-orange-100 text-orange-800',
-          ring: 'hover:border-orange-300',
-        },
+        resumoPupila: 'Midríase',
+        resumoPele: 'Quente, seca e hiperemiada',
         pupilType: 'midriase',
-        pupilLabel: 'Midríase',
         skinType: 'seca-quente',
-        skinLabel: 'Pele quente, seca e hiperemiada',
-        tags: ['midriase', 'pele-seca', 'hipertermia'],
-        vitalsParsed: [
-          { label: 'Frequência Cardíaca', value: 'Taquicardia', trend: 'up', tone: 'rose' },
-          { label: 'Pressão Arterial', value: 'Hipertensão leve', trend: 'up', tone: 'amber' },
-          { label: 'Temperatura', value: 'Hipertermia', trend: 'up', tone: 'red' },
-        ],
-        iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="4" />
-          <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
-        </svg>`,
+        tags: ['midriase', 'seca', 'hipertermia'],
+        sinonimos:
+          'sindrome anticolinergica antimuscarinica seca atropinica cego como morcego quente como lebre vermelho como beterraba seco como osso louco como chapeleiro antidepressivo triciclico adt amitriptilina amytril tryptanol nortriptilina pamelor imipramina tofranil clomipramina anafranil antihistaminico anti-histaminico anti histaminico antialergico difenidramina benadryl prometazina fenergan hidroxizina hixizine dexclorfeniramina polaramine dimenidrinato dramin meclizina escopolamina buscopan hioscina homatropina tropicamida biperideno akineton triexifenidil ciclobenzaprina miosan orfenadrina dorflex datura trombeta saia branca beladona atropa belladonna cha de lirio clozapina olanzapina quetiapina clorpromazina pupila dilatada visao turva boca seca xerostomia pele vermelha rubor flushing febre bexigoma globo vesical constipacao ileo paralitico rha diminuidos rha abolidos confusao delirium psicose qrs alargado bicarbonato de sodio',
+        theme: {
+          badgeBg: 'bg-orange-100',
+          badgeText: 'text-orange-800',
+          iconBg: 'bg-orange-100',
+          iconText: 'text-orange-700',
+          borderHover: 'hover:border-orange-300',
+          accentBar: 'bg-orange-500',
+          tabActive: 'border-orange-600 text-orange-700 bg-white',
+        },
+        iconSvg:
+          '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>',
       },
       {
         id: 'simpaticomimetica',
         nome: 'Simpaticomimética',
+        subtitulo: 'Hiperativação adrenérgica • Agitação e diaforese',
         sinaisVitais: 'Taquicardia, hipertensão acentuada, hipertermia, taquipneia',
         pupilasEPele: 'Midríase; pele suada e fria/quente (diaforese)',
         sinaisClinicos: 'Agitação, ansiedade, tremores, hiperreflexia, convulsões, arritmias, dor torácica.',
         agentes: 'Cocaína, crack, anfetaminas, ecstasy (MDMA), descongestionantes.',
         antidoto: 'Benzodiazepínicos (controle de agitação, PA e convulsões); resfriamento.',
-        theme: {
-          accentBg: 'bg-rose-50',
-          accentText: 'text-rose-700',
-          accentBorder: 'border-rose-200',
-          bar: 'bg-rose-500',
-          iconBg: 'bg-rose-100 text-rose-700',
-          badge: 'bg-rose-100 text-rose-800',
-          ring: 'hover:border-rose-300',
-        },
+        resumoPupila: 'Midríase',
+        resumoPele: 'Pele suada (diaforese)',
         pupilType: 'midriase',
-        pupilLabel: 'Midríase',
-        skinType: 'umida',
-        skinLabel: 'Pele suada e fria/quente (diaforese)',
-        tags: ['midriase', 'pele-umida', 'hipertermia'],
-        vitalsParsed: [
-          { label: 'Frequência Cardíaca', value: 'Taquicardia', trend: 'up', tone: 'rose' },
-          { label: 'Pressão Arterial', value: 'Hipertensão acentuada', trend: 'up', tone: 'red' },
-          { label: 'Temperatura', value: 'Hipertermia', trend: 'up', tone: 'red' },
-          { label: 'Respiração', value: 'Taquipneia', trend: 'up', tone: 'amber' },
-        ],
-        iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>`,
+        skinType: 'suada',
+        tags: ['midriase', 'umida', 'hipertermia'],
+        sinonimos:
+          'sindrome simpaticomimetica adrenergica simpatica estimulante overdose de cocaina cocaina po crack pedra pasta base merla anfetamina metanfetamina cristal ice ecstasy mdma bala rebite femproporex anfepramona sibutramina metilfenidato ritalina concerta lisdexanfetamina venvanse efedrina pseudoefedrina fenilefrina descongestionante nafazolina neosoro cafeina energetico teofilina salbutamol aerolin adrenalina epinefrina noradrenalina catinona sais de banho pupila dilatada suor sudorese pressao alta pico hipertensivo crise hipertensiva palpitacao febre dor no peito angina infarto iam sca arritmia convulsao crise convulsiva paranoia psicose rabdomiolise bzd diazepam valium midazolam dormonid lorazepam nitroglicerina fentolamina',
+        theme: {
+          badgeBg: 'bg-rose-100',
+          badgeText: 'text-rose-800',
+          iconBg: 'bg-rose-100',
+          iconText: 'text-rose-700',
+          borderHover: 'hover:border-rose-300',
+          accentBar: 'bg-rose-500',
+          tabActive: 'border-rose-600 text-rose-700 bg-white',
+        },
+        iconSvg:
+          '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>',
       },
       {
         id: 'opioide',
         nome: 'Opioide / Narcótica',
+        subtitulo: 'Tríade clássica • Miose, RNC e bradipneia',
         sinaisVitais: 'Bradicardia, bradipneia, hipotensão, hipotermia',
         pupilasEPele: 'Miose puntiforme; pele fria/pálida',
         sinaisClinicos: 'Depressão do sistema nervoso central (sonolência ao coma), depressão respiratória grave, hiporreflexia.',
         agentes: 'Morfina, fentanil, codeína, tramadol, metadona, heroína.',
         antidoto: 'Naloxona (titular conforme padrão respiratório).',
-        theme: {
-          accentBg: 'bg-indigo-50',
-          accentText: 'text-indigo-700',
-          accentBorder: 'border-indigo-200',
-          bar: 'bg-indigo-600',
-          iconBg: 'bg-indigo-100 text-indigo-700',
-          badge: 'bg-indigo-100 text-indigo-800',
-          ring: 'hover:border-indigo-300',
-        },
+        resumoPupila: 'Miose puntiforme',
+        resumoPele: 'Pele fria / pálida',
         pupilType: 'miose',
-        pupilLabel: 'Miose puntiforme',
-        skinType: 'fria-palida',
-        skinLabel: 'Pele fria/pálida',
-        tags: ['miose'],
-        vitalsParsed: [
-          { label: 'Frequência Cardíaca', value: 'Bradicardia', trend: 'down', tone: 'blue' },
-          { label: 'Respiração', value: 'Bradipneia', trend: 'down', tone: 'red' },
-          { label: 'Pressão Arterial', value: 'Hipotensão', trend: 'down', tone: 'blue' },
-          { label: 'Temperatura', value: 'Hipotermia', trend: 'down', tone: 'cyan' },
-        ],
-        iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-        </svg>`,
+        skinType: 'fria',
+        tags: ['miose', 'depressao'],
+        sinonimos:
+          'sindrome opioide narcotica opiaceo overdose de opioide triade opioide morfina dimorf fentanil fentanila durogesic remifentanil sufentanil alfentanil codeina paco tylex tramadol tramal metadona mytedom heroina oxicodona oxycontin oxypynal hidromorfona meperidina petidina dolantina buprenorfina tapentadol loperamida imosec dextrometorfano elixir paregorico opio pupila puntiforme pupila fechada parada respiratoria apneia rebaixamento do nivel de consciencia rnc glasgow baixo torpor cianose hipoxia pele fria pele palida narcan antagonista opioide',
+        theme: {
+          badgeBg: 'bg-indigo-100',
+          badgeText: 'text-indigo-800',
+          iconBg: 'bg-indigo-100',
+          iconText: 'text-indigo-700',
+          borderHover: 'hover:border-indigo-300',
+          accentBar: 'bg-indigo-500',
+          tabActive: 'border-indigo-600 text-indigo-700 bg-white',
+        },
+        iconSvg:
+          '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>',
       },
       {
         id: 'hipnossedativa',
         nome: 'Hipnossedativa',
+        subtitulo: 'Depressão do SNC • Disartria, ataxia e torpor',
         sinaisVitais: 'Bradicardia, bradipneia, hipotensão, hipotermia',
         pupilasEPele: 'Pupilas variáveis (normais ou midríase); pele seca',
         sinaisClinicos: 'Sonolência, fala arrastada (disartria), ataxia, torpor, coma, hiporreflexia.',
         agentes: 'Benzodiazepínicos, barbitúricos, álcool etílico, zolpidem.',
         antidoto: 'Suporte ventilatório; Flumazenil (uso restrito pelo risco de convulsão).',
-        theme: {
-          accentBg: 'bg-slate-100',
-          accentText: 'text-slate-700',
-          accentBorder: 'border-slate-300',
-          bar: 'bg-slate-600',
-          iconBg: 'bg-slate-200 text-slate-700',
-          badge: 'bg-slate-200 text-slate-800',
-          ring: 'hover:border-slate-400',
-        },
+        resumoPupila: 'Variáveis (normais/midríase)',
+        resumoPele: 'Pele seca',
         pupilType: 'variavel',
-        pupilLabel: 'Pupilas variáveis (normais ou midríase)',
         skinType: 'seca',
-        skinLabel: 'Pele seca',
-        tags: ['pele-seca', 'midriase'],
-        vitalsParsed: [
-          { label: 'Frequência Cardíaca', value: 'Bradicardia', trend: 'down', tone: 'blue' },
-          { label: 'Respiração', value: 'Bradipneia', trend: 'down', tone: 'blue' },
-          { label: 'Pressão Arterial', value: 'Hipotensão', trend: 'down', tone: 'blue' },
-          { label: 'Temperatura', value: 'Hipotermia', trend: 'down', tone: 'cyan' },
-        ],
-        iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-        </svg>`,
+        tags: ['seca', 'depressao'],
+        sinonimos:
+          'sindrome hipnossedativa hipno-sedativa sedativo-hipnotica sedativa depressora coma alcoolico embriaguez intoxicacao alcoolica benzodiazepinico bzd diazepam valium clonazepam rivotril alprazolam frontal lorazepam lorax bromazepam lexotan midazolam dormonid flunitrazepam rohypnol nitrazepam barbiturico fenobarbital gardenal tiopental alcool etanol bebida alcoolica zolpidem stilnox patz zopiclona eszopiclona ghb boa noite cinderela propofol hidrato de cloral pregabalina gabapentina baclofeno carisoprodol torsilax tandrilax fala pastosa desequilibrio nistagmo sedacao rnc rebaixamento hipotonia pupila normal lanexat intubacao',
+        theme: {
+          badgeBg: 'bg-slate-200',
+          badgeText: 'text-slate-800',
+          iconBg: 'bg-slate-200',
+          iconText: 'text-slate-700',
+          borderHover: 'hover:border-slate-400',
+          accentBar: 'bg-slate-600',
+          tabActive: 'border-slate-700 text-slate-800 bg-white',
+        },
+        iconSvg:
+          '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12h4l2-5 4 10 2-5h4"/></svg>',
       },
       {
         id: 'serotoninergica',
         nome: 'Serotoninérgica',
+        subtitulo: 'Excesso de serotonina • Clônus e hiperreflexia',
         sinaisVitais: 'Taquicardia, hipertensão, hipertermia',
         pupilasEPele: 'Midríase; pele suada (diaforese)',
         sinaisClinicos: 'Alteração do estado mental (confusão, agitação), clônus (espontâneo/induzível), hiperreflexia, rigidez em MMII.',
         agentes: 'ISRS, IRSN, IMAO, tramadol, lítio, MDMA (geralmente associação).',
         antidoto: 'Suspensão dos agentes, benzodiazepínicos, resfriamento; Ciproeptadina.',
-        theme: {
-          accentBg: 'bg-purple-50',
-          accentText: 'text-purple-700',
-          accentBorder: 'border-purple-200',
-          bar: 'bg-purple-600',
-          iconBg: 'bg-purple-100 text-purple-700',
-          badge: 'bg-purple-100 text-purple-800',
-          ring: 'hover:border-purple-300',
-        },
+        resumoPupila: 'Midríase',
+        resumoPele: 'Pele suada (diaforese)',
         pupilType: 'midriase',
-        pupilLabel: 'Midríase',
-        skinType: 'umida',
-        skinLabel: 'Pele suada (diaforese)',
-        tags: ['midriase', 'pele-umida', 'hipertermia'],
-        vitalsParsed: [
-          { label: 'Frequência Cardíaca', value: 'Taquicardia', trend: 'up', tone: 'rose' },
-          { label: 'Pressão Arterial', value: 'Hipertensão', trend: 'up', tone: 'amber' },
-          { label: 'Temperatura', value: 'Hipertermia', trend: 'up', tone: 'red' },
-        ],
-        iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-        </svg>`,
+        skinType: 'suada',
+        tags: ['midriase', 'umida', 'hipertermia'],
+        sinonimos:
+          'sindrome serotoninergica toxicidade por serotonina criterios de hunter excesso de serotonina isrs ssri irsn snri imao maoi fluoxetina prozac daforin sertralina zoloft paroxetina pondera citalopram escitalopram lexapro exodus fluvoxamina venlafaxina efexor desvenlafaxina pristiq duloxetina cymbalta velija trazodona donaren tramadol tramal litio carbolitium mdma ecstasy anfetamina cocaina linezolida azul de metileno triptano sumatriptano ondansetrona vonau metoclopramida fentanil meperidina dextrometorfano erva de sao joao hiperico tranilcipromina parnate selegilina buspirona clomipramina amitriptilina clonus clono clonus ocular mioclonia tremor rigidez em membros inferiores rigidez mmii delirium febre sudorese diarreia ciproeptadina cobavital periactin diazepam',
+        theme: {
+          badgeBg: 'bg-purple-100',
+          badgeText: 'text-purple-800',
+          iconBg: 'bg-purple-100',
+          iconText: 'text-purple-700',
+          borderHover: 'hover:border-purple-300',
+          accentBar: 'bg-purple-500',
+          tabActive: 'border-purple-600 text-purple-700 bg-white',
+        },
+        iconSvg:
+          '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>',
       },
       {
         id: 'extrapiramidal',
         nome: 'Extrapiramidal',
+        subtitulo: 'Bloqueio dopaminérgico • Distonia aguda e crises',
         sinaisVitais: 'Geralmente estáveis (pode haver taquicardia leve)',
         pupilasEPele: 'Pupilas normais; pele normal',
         sinaisClinicos: 'Distonia aguda, crise oculógira, torcicolo, trismo, opistótono, acatisia, parkinsonismo.',
         agentes: 'Haloperidol, metoclopramida, bromoprida, fenotiazinas.',
         antidoto: 'Biperideno ou difenidramina.',
-        theme: {
-          accentBg: 'bg-teal-50',
-          accentText: 'text-teal-700',
-          accentBorder: 'border-teal-200',
-          bar: 'bg-teal-500',
-          iconBg: 'bg-teal-100 text-teal-700',
-          badge: 'bg-teal-100 text-teal-800',
-          ring: 'hover:border-teal-300',
-        },
+        resumoPupila: 'Pupilas normais',
+        resumoPele: 'Pele normal',
         pupilType: 'normal',
-        pupilLabel: 'Pupilas normais',
         skinType: 'normal',
-        skinLabel: 'Pele normal',
-        tags: [],
-        vitalsParsed: [
-          { label: 'Padrão Geral', value: 'Geralmente estáveis', trend: 'stable', tone: 'emerald' },
-          { label: 'Frequência Cardíaca', value: 'Pode haver taquicardia leve', trend: 'up', tone: 'amber' },
-        ],
-        iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-        </svg>`,
+        tags: ['rigidez'],
+        sinonimos:
+          'sindrome extrapiramidal sep reacao extrapiramidal distonia aguda impregnacao impregnacao neuroleptica parkinsonismo medicamentoso haloperidol haldol metoclopramida plasil bromoprida digesan fenotiazina clorpromazina amplictil levomepromazina neozine prometazina fenergan risperidona risperdal flufenazina trifluoperazina stelazine zuclopentixol antipsicotico neuroleptico antiemetico domperidona cinarizina flunarizina vertix distonia crise oculogira olho virando olho para cima pescoco torto mandibula travada lingua enrolada protrusao lingual laringoespasmo inquietacao bradicinesia tremor de repouso rigidez em roda denteada sialorreia biperideno akineton difenidramina benadryl anticolinergico',
+        theme: {
+          badgeBg: 'bg-teal-100',
+          badgeText: 'text-teal-800',
+          iconBg: 'bg-teal-100',
+          iconText: 'text-teal-700',
+          borderHover: 'hover:border-teal-300',
+          accentBar: 'bg-teal-500',
+          tabActive: 'border-teal-600 text-teal-700 bg-white',
+        },
+        iconSvg:
+          '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6a2 2 0 100-4 2 2 0 000 4zm-4 14l1-6-2-2 1-4h8l1 4-2 2 1 6"/></svg>',
       },
       {
         id: 'neuroleptica-maligna',
         nome: 'Neuroléptica Maligna',
+        subtitulo: 'Emergência grave • Hipertermia e "cano de chumbo"',
         sinaisVitais: 'Taquicardia, PA lábil, hipertermia grave (> 38,5 °C)',
         pupilasEPele: 'Pupilas normais; pele suada (diaforese)',
         sinaisClinicos: 'Rigidez muscular generalizada ("em cano de chumbo"), estupor/mutismo, rabdomiólise (CPK elevada).',
         agentes: 'Antipsicóticos típicos e atípicos (uso terapêutico ou superdose).',
         antidoto: 'Suspensão do antipsicótico, resfriamento agressivo; Dantrolene ou bromocriptina.',
-        theme: {
-          accentBg: 'bg-red-50',
-          accentText: 'text-red-700',
-          accentBorder: 'border-red-200',
-          bar: 'bg-red-600',
-          iconBg: 'bg-red-100 text-red-700',
-          badge: 'bg-red-100 text-red-800',
-          ring: 'hover:border-red-300',
-        },
+        resumoPupila: 'Pupilas normais',
+        resumoPele: 'Pele suada (diaforese)',
         pupilType: 'normal',
-        pupilLabel: 'Pupilas normais',
-        skinType: 'umida',
-        skinLabel: 'Pele suada (diaforese)',
-        tags: ['pele-umida', 'hipertermia'],
-        vitalsParsed: [
-          { label: 'Frequência Cardíaca', value: 'Taquicardia', trend: 'up', tone: 'rose' },
-          { label: 'Pressão Arterial', value: 'PA lábil', trend: 'alert', tone: 'amber' },
-          { label: 'Temperatura', value: 'Hipertermia grave (> 38,5 °C)', trend: 'up', tone: 'red' },
-        ],
-        iconSvg: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-        </svg>`,
+        skinType: 'suada',
+        tags: ['umida', 'hipertermia', 'rigidez'],
+        sinonimos:
+          'sindrome neuroleptica maligna snm neuroleptica cano de chumbo hipertermia por antipsicotico antipsicotico neuroleptico haloperidol haldol clorpromazina amplictil flufenazina levomepromazina neozine risperidona risperdal olanzapina zyprexa quetiapina seroquel clozapina leponex aripiprazol ziprasidona metoclopramida plasil prometazina fenergan retirada de levodopa prolopa parkinson rigidez muscular hipertonia hipertermia grave febre alta pa labil disautonomia instabilidade autonomica sudorese catatonia rebaixamento cpk elevada ck alta mioglobinuria insuficiencia renal leucocitose dantrolene dantroleno bromocriptina parlodel amantadina hidratacao',
+        theme: {
+          badgeBg: 'bg-red-100',
+          badgeText: 'text-red-800',
+          iconBg: 'bg-red-100',
+          iconText: 'text-red-700',
+          borderHover: 'hover:border-red-300',
+          accentBar: 'bg-red-600',
+          tabActive: 'border-red-600 text-red-700 bg-white',
+        },
+        iconSvg:
+          '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>',
       },
     ];
 
-    // Definição dos filtros rápidos em pílulas
     const QUICK_FILTERS = [
-      { id: 'all', label: 'Todas' },
+      { id: 'all', label: 'Todas (8)' },
       { id: 'miose', label: 'Miose' },
       { id: 'midriase', label: 'Midríase' },
-      { id: 'pele-umida', label: 'Pele Úmida' },
-      { id: 'pele-seca', label: 'Pele Seca' },
+      { id: 'umida', label: 'Pele úmida / suada' },
+      { id: 'seca', label: 'Pele seca' },
       { id: 'hipertermia', label: 'Hipertermia' },
+      { id: 'depressao', label: 'Depressão SNC' },
+      { id: 'rigidez', label: 'Rigidez / Distonia' },
     ];
 
-    // Definição das abas do modal
     const MODAL_TABS = [
       { id: 'vitais', label: 'Sinais Vitais' },
       { id: 'pupilas', label: 'Pupilas e Pele' },
@@ -469,13 +601,14 @@
       { id: 'antidoto', label: 'Antídoto / Manejo' },
     ];
 
-    // Estado da aplicação
+    // =========================================================================
+    // ESTADO DA INTERFACE E ELEMENTOS DO DOM
+    // =========================================================================
     let activeFilter = 'all';
     let searchQuery = '';
-    let selectedTox = null;
+    let activeToxindrome = null;
     let activeTab = 'vitais';
 
-    // Elementos do DOM
     const searchInput = document.getElementById('searchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
     const filterPillsEl = document.getElementById('filterPills');
@@ -485,275 +618,268 @@
     const resultsCountEl = document.getElementById('resultsCount');
 
     const detailModal = document.getElementById('detailModal');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalBadge = document.getElementById('modalBadge');
+    const closeModalBtn = document.getElementById('closeModalBtn');
     const modalIconBox = document.getElementById('modalIconBox');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalTitle = document.getElementById('modalTitle');
     const modalTabsEl = document.getElementById('modalTabs');
     const modalTabPanelEl = document.getElementById('modalTabPanel');
-    const closeModalBtn = document.getElementById('closeModalBtn');
 
     // =========================================================================
     // UTILITÁRIOS DE TEXTO E ILUSTRAÇÕES SVG
     // =========================================================================
 
-    // Normaliza texto para busca sem acentos
+    // Normaliza texto para busca sem acentos, hifens ou pontuação
     function normalizeText(str) {
       return str
         .toLowerCase()
         .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // Versão compacta sem espaços para casar variações como "antihistaminico" e "anti-histamínico"
+    function compactText(str) {
+      return normalizeText(str).replace(/\s+/g, '');
     }
 
     // Gera SVG anatômico do olho conforme o tipo de pupila
-    function renderPupilSvg(type) {
-      if (type === 'variavel') {
+    function getPupilIllustration(pupilType) {
+      if (pupilType === 'miose') {
         return `
-          <div class="flex items-center justify-center gap-3">
-            <div class="text-center">
-              <svg viewBox="0 0 120 72" class="w-24 h-14 mx-auto" aria-label="Pupila normal">
-                <path d="M8 36 Q60 -6 112 36 Q60 78 8 36 Z" fill="#ffffff" stroke="#334155" stroke-width="3"/>
-                <circle cx="60" cy="36" r="20" fill="#3b82f6" opacity="0.85"/>
-                <circle cx="60" cy="36" r="19" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
-                <circle cx="60" cy="36" r="9" fill="#0f172a"/>
-                <circle cx="64" cy="32" r="2.8" fill="#ffffff"/>
-              </svg>
-              <span class="text-[11px] font-semibold text-slate-500">Normal</span>
-            </div>
-            <span class="text-xs font-bold text-slate-400">ou</span>
-            <div class="text-center">
-              <svg viewBox="0 0 120 72" class="w-24 h-14 mx-auto" aria-label="Midríase">
-                <path d="M8 36 Q60 -6 112 36 Q60 78 8 36 Z" fill="#ffffff" stroke="#334155" stroke-width="3"/>
-                <circle cx="60" cy="36" r="20" fill="#3b82f6" opacity="0.85"/>
-                <circle cx="60" cy="36" r="19" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
-                <circle cx="60" cy="36" r="15.5" fill="#0f172a"/>
-                <circle cx="66" cy="30" r="3.2" fill="#ffffff"/>
-              </svg>
-              <span class="text-[11px] font-semibold text-slate-500">Midríase</span>
-            </div>
-          </div>
+          <svg class="w-28 h-20 mx-auto" viewBox="0 0 140 90" aria-label="Ilustração de miose puntiforme">
+            <path d="M12 45 C36 14, 104 14, 128 45 C104 76, 36 76, 12 45 Z" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+            <circle cx="70" cy="45" r="22" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="70" cy="45" r="5" fill="#0f172a"/>
+            <circle cx="67.5" cy="42.5" r="1.8" fill="#ffffff"/>
+          </svg>
         `;
       }
-
-      const pupilRadius = type === 'miose' ? 3.5 : type === 'midriase' ? 16 : 9;
-      const highlight =
-        type === 'miose'
-          ? '<circle cx="61.5" cy="34.5" r="1.1" fill="#ffffff"/>'
-          : '<circle cx="65" cy="31" r="3" fill="#ffffff"/>';
-
+      if (pupilType === 'midriase') {
+        return `
+          <svg class="w-28 h-20 mx-auto" viewBox="0 0 140 90" aria-label="Ilustração de midríase">
+            <path d="M12 45 C36 14, 104 14, 128 45 C104 76, 36 76, 12 45 Z" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+            <circle cx="70" cy="45" r="23" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+            <circle cx="70" cy="45" r="17" fill="#0f172a"/>
+            <circle cx="63" cy="38" r="4" fill="#ffffff" opacity="0.9"/>
+          </svg>
+        `;
+      }
+      if (pupilType === 'variavel') {
+        return `
+          <svg class="w-28 h-20 mx-auto" viewBox="0 0 140 90" aria-label="Ilustração de pupilas variáveis">
+            <path d="M12 45 C36 14, 104 14, 128 45 C104 76, 36 76, 12 45 Z" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+            <circle cx="70" cy="45" r="22" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+            <circle cx="70" cy="45" r="11" fill="#0f172a"/>
+            <circle cx="70" cy="45" r="16" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <circle cx="65" cy="40" r="2.8" fill="#ffffff"/>
+          </svg>
+        `;
+      }
       return `
-        <svg viewBox="0 0 140 84" class="w-36 h-20 mx-auto" aria-label="Ilustração anatômica da pupila">
-          <!-- Esclera -->
-          <path d="M10 42 Q70 -6 130 42 Q70 90 10 42 Z" fill="#ffffff" stroke="#334155" stroke-width="3.5"/>
-          <!-- Íris -->
-          <circle cx="70" cy="42" r="23" fill="#2563eb" opacity="0.22"/>
-          <circle cx="70" cy="42" r="21" fill="#3b82f6" opacity="0.85"/>
-          <circle cx="70" cy="42" r="21" fill="none" stroke="#1e40af" stroke-width="1.5"/>
-          <!-- Pupila -->
-          <circle cx="70" cy="42" r="${pupilRadius}" fill="#0f172a"/>
-          <!-- Reflexo de luz -->
-          ${highlight}
+        <svg class="w-28 h-20 mx-auto" viewBox="0 0 140 90" aria-label="Ilustração de pupila normal">
+          <path d="M12 45 C36 14, 104 14, 128 45 C104 76, 36 76, 12 45 Z" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+          <circle cx="70" cy="45" r="22" fill="#10b981" stroke="#047857" stroke-width="2"/>
+          <circle cx="70" cy="45" r="10" fill="#0f172a"/>
+          <circle cx="66" cy="41" r="2.8" fill="#ffffff"/>
         </svg>
       `;
     }
 
-    // Gera card visual ilustrativo do estado da pele
-    function renderSkinIllustration(skinType) {
-      const configs = {
-        umida: {
-          bg: 'bg-cyan-50 border-cyan-200',
-          iconBg: 'bg-cyan-100 text-cyan-600',
-          title: 'Úmida / Sudorese',
-          svg: `<svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5c0 0-5.5 6.2-5.5 10.2a5.5 5.5 0 0011 0c0-4-5.5-10.2-5.5-10.2z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 7.5c0 0-2 2.4-2 4a2 2 0 104 0c0-1.6-2-4-2-4z"/>
-          </svg>`,
-        },
-        'seca-quente': {
-          bg: 'bg-orange-50 border-orange-200',
-          iconBg: 'bg-orange-100 text-orange-600',
-          title: 'Quente, Seca e Hiperemiada',
-          svg: `<svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-          </svg>`,
-        },
-        'fria-palida': {
-          bg: 'bg-indigo-50 border-indigo-200',
-          iconBg: 'bg-indigo-100 text-indigo-600',
-          title: 'Fria / Pálida',
-          svg: `<svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12h18M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/>
-          </svg>`,
-        },
-        seca: {
-          bg: 'bg-slate-100 border-slate-200',
-          iconBg: 'bg-slate-200 text-slate-600',
-          title: 'Pele Seca',
-          svg: `<svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
-          </svg>`,
-        },
-        normal: {
-          bg: 'bg-emerald-50 border-emerald-200',
-          iconBg: 'bg-emerald-100 text-emerald-600',
-          title: 'Pele Normal',
-          svg: `<svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>`,
-        },
-      };
-
-      const cfg = configs[skinType] || configs.normal;
+    // Gera SVG ilustrativo do estado da pele
+    function getSkinIllustration(skinType) {
+      if (skinType === 'umida' || skinType === 'suada') {
+        return `
+          <svg class="w-24 h-20 mx-auto" viewBox="0 0 120 90" aria-label="Ilustração de pele úmida com sudorese">
+            <rect x="18" y="48" width="84" height="24" rx="12" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/>
+            <path d="M40 16 C40 16 32 28 32 33 A8 8 0 0 0 48 33 C48 28 40 16 40 16 Z" fill="#0ea5e9"/>
+            <path d="M64 10 C64 10 55 24 55 30 A9 9 0 0 0 73 30 C73 24 64 10 64 10 Z" fill="#0284c7"/>
+            <path d="M84 20 C84 20 77 31 77 35 A7 7 0 0 0 91 35 C91 31 84 20 84 20 Z" fill="#38bdf8"/>
+          </svg>
+        `;
+      }
+      if (skinType === 'seca-quente') {
+        return `
+          <svg class="w-24 h-20 mx-auto" viewBox="0 0 120 90" aria-label="Ilustração de pele quente, seca e hiperemiada">
+            <rect x="18" y="50" width="84" height="24" rx="12" fill="#fca5a5" stroke="#dc2626" stroke-width="2.5"/>
+            <path d="M38 40 Q34 30 38 20" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+            <path d="M60 40 Q56 28 60 16" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+            <path d="M82 40 Q78 30 82 20" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      if (skinType === 'fria') {
+        return `
+          <svg class="w-24 h-20 mx-auto" viewBox="0 0 120 90" aria-label="Ilustração de pele fria e pálida">
+            <rect x="18" y="50" width="84" height="24" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+            <g stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round">
+              <line x1="60" y1="14" x2="60" y2="40"/>
+              <line x1="47" y1="27" x2="73" y2="27"/>
+              <line x1="51" y1="18" x2="69" y2="36"/>
+              <line x1="69" y1="18" x2="51" y2="36"/>
+            </g>
+          </svg>
+        `;
+      }
+      if (skinType === 'seca') {
+        return `
+          <svg class="w-24 h-20 mx-auto" viewBox="0 0 120 90" aria-label="Ilustração de pele seca">
+            <rect x="18" y="48" width="84" height="24" rx="12" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/>
+            <path d="M40 32 L80 32" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+            <circle cx="60" cy="22" r="6" fill="none" stroke="#ea580c" stroke-width="2.2"/>
+          </svg>
+        `;
+      }
       return `
-        <div class="rounded-2xl border ${cfg.bg} p-4 flex flex-col items-center justify-center text-center h-full">
-          <div class="w-16 h-16 rounded-2xl ${cfg.iconBg} flex items-center justify-center mb-3 shadow-sm">
-            ${cfg.svg}
-          </div>
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Estado da Pele</span>
-          <p class="text-sm font-bold text-slate-800">${cfg.title}</p>
-        </div>
+        <svg class="w-24 h-20 mx-auto" viewBox="0 0 120 90" aria-label="Ilustração de pele normal">
+          <rect x="18" y="48" width="84" height="24" rx="12" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.5"/>
+          <path d="M48 28 L57 37 L74 20" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       `;
     }
 
-    // Ícone de seta/tendência para Sinais Vitais
-    function renderVitalTrendBadge(trend, tone) {
-      const toneMap = {
-        red: 'bg-red-100 text-red-700 border-red-200',
-        rose: 'bg-rose-100 text-rose-700 border-rose-200',
-        amber: 'bg-amber-100 text-amber-800 border-amber-200',
-        blue: 'bg-blue-100 text-blue-700 border-blue-200',
-        cyan: 'bg-cyan-100 text-cyan-800 border-cyan-200',
-        emerald: 'bg-emerald-100 text-emerald-700 border-emerald-200',
-      };
-      const cls = toneMap[tone] || toneMap.blue;
-
-      let icon = '';
-      if (trend === 'up') {
-        icon = `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>`;
-      } else if (trend === 'down') {
-        icon = `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>`;
-      } else if (trend === 'alert') {
-        icon = `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 3l9 16H3L12 3z"/></svg>`;
-      } else {
-        icon = `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
-      }
-
-      return `<span class="w-8 h-8 rounded-xl border ${cls} flex items-center justify-center shrink-0">${icon}</span>`;
+    // Divide uma frase clínica em itens legíveis preservando parênteses
+    function splitItems(text) {
+      return text
+        .replace(/\.$/, '')
+        .split(/,|;/)
+        .map((item) => item.trim())
+        .filter(Boolean);
     }
 
     // =========================================================================
-    // RENDERIZAÇÃO DOS FILTROS E GRADE DE CARDS
+    // RENDERIZAÇÃO DE FILTROS E CARDS
     // =========================================================================
-
     function renderFilterPills() {
-      filterPillsEl.innerHTML = QUICK_FILTERS.map((f) => {
-        const isActive = activeFilter === f.id;
+      filterPillsEl.innerHTML = QUICK_FILTERS.map((filter) => {
+        const isActive = activeFilter === filter.id;
         return `
           <button
             type="button"
-            data-filter="${f.id}"
-            class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border ${
+            data-filter="${filter.id}"
+            aria-pressed="${isActive}"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
               isActive
-                ? 'bg-blue-600 text-white border-blue-600 shadow-sm shadow-blue-600/20'
+                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900'
             }"
           >
-            ${f.label}
+            ${filter.label}
           </button>
         `;
       }).join('');
-    }
 
-    function getFilteredToxindromes() {
-      const q = normalizeText(searchQuery.trim());
-      return TOXINDROMES.filter((item) => {
-        const matchesFilter = activeFilter === 'all' || item.tags.includes(activeFilter);
-        if (!matchesFilter) return false;
-        if (!q) return true;
-
-        const searchable = normalizeText(
-          `${item.nome} ${item.sinaisVitais} ${item.pupilasEPele} ${item.sinaisClinicos} ${item.agentes} ${item.antidoto}`
-        );
-        return searchable.includes(q);
+      filterPillsEl.querySelectorAll('button[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderFilterPills();
+          renderCards();
+        });
       });
     }
 
     function renderCards() {
-      const items = getFilteredToxindromes();
-      resultsCountEl.textContent = `${items.length} ${items.length === 1 ? 'toxíndrome' : 'toxíndromes'}`;
+      const q = normalizeText(searchQuery);
+      const qCompact = compactText(searchQuery);
 
-      if (items.length === 0) {
+      const filtered = TOXINDROMES.filter((tox) => {
+        const matchesFilter = activeFilter === 'all' || tox.tags.includes(activeFilter);
+        if (!matchesFilter) return false;
+        if (!q) return true;
+
+        const rawSearchable = `${tox.nome} ${tox.sinaisVitais} ${tox.pupilasEPele} ${tox.sinaisClinicos} ${tox.agentes} ${tox.antidoto} ${tox.sinonimos || ''}`;
+        const searchable = normalizeText(rawSearchable);
+        const searchableCompact = compactText(rawSearchable);
+
+        if (searchable.includes(q) || searchableCompact.includes(qCompact)) return true;
+        const terms = q.split(' ').filter(Boolean);
+        return (
+          terms.length > 1 &&
+          terms.every((term) => searchable.includes(term) || searchableCompact.includes(term))
+        );
+      });
+
+      resultsCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'toxíndrome' : 'toxíndromes'}`;
+
+      if (filtered.length === 0) {
         cardsGridEl.innerHTML = '';
+        cardsGridEl.classList.add('hidden');
         emptyStateEl.classList.remove('hidden');
         return;
       }
 
       emptyStateEl.classList.add('hidden');
-      cardsGridEl.innerHTML = items
+      cardsGridEl.classList.remove('hidden');
+
+      cardsGridEl.innerHTML = filtered
         .map(
-          (item) => `
+          (tox) => `
           <button
             type="button"
-            data-id="${item.id}"
-            class="tox-card group text-left bg-white rounded-2xl border border-slate-200 ${item.theme.ring} shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+            data-tox-id="${tox.id}"
+            class="group text-left bg-white rounded-3xl border border-slate-200 ${tox.theme.borderHover} shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
           >
-            <!-- Faixa superior de cor -->
-            <div class="h-1.5 w-full ${item.theme.bar}"></div>
-
-            <div class="p-4 flex-1 flex flex-col">
-              <!-- Topo do card -->
+            <div class="h-1.5 w-full ${tox.theme.accentBar}"></div>
+            <div class="p-5 flex-1 flex flex-col w-full">
               <div class="flex items-start justify-between gap-3 mb-3">
-                <div class="w-11 h-11 rounded-xl ${item.theme.iconBg} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  ${item.iconSvg}
+                <div class="w-11 h-11 rounded-2xl ${tox.theme.iconBg} ${tox.theme.iconText} flex items-center justify-center shrink-0">
+                  ${tox.iconSvg}
                 </div>
-                <span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-400 group-hover:text-blue-600 transition-colors mt-1">
-                  Detalhes
-                  <svg class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 group-hover:bg-emerald-50 group-hover:text-emerald-700 transition-colors">
+                  Ver abas
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                   </svg>
                 </span>
               </div>
 
-              <!-- Título -->
-              <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-2">
-                ${item.nome}
+              <h2 class="text-base font-extrabold text-slate-900 leading-snug mb-1 group-hover:text-emerald-700 transition-colors">
+                ${tox.nome}
               </h2>
+              <p class="text-xs text-slate-500 mb-4 line-clamp-2">
+                ${tox.subtitulo}
+              </p>
 
-              <!-- Resumo visual rápido: Pupila e Pele -->
-              <div class="mt-auto space-y-1.5 pt-2 border-t border-slate-100">
-                <div class="flex items-center gap-2 text-xs text-slate-600">
-                  <span class="w-2 h-2 rounded-full ${item.theme.bar} shrink-0"></span>
-                  <span class="font-medium truncate"><strong>Pupilas:</strong> ${item.pupilLabel}</span>
-                </div>
-                <div class="flex items-center gap-2 text-xs text-slate-600">
-                  <span class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
-                  <span class="font-medium truncate"><strong>Pele:</strong> ${item.skinLabel}</span>
-                </div>
+              <div class="mt-auto pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold ${tox.theme.badgeBg} ${tox.theme.badgeText}">
+                  👁️ ${tox.resumoPupila}
+                </span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700">
+                  ✋ ${tox.resumoPele}
+                </span>
               </div>
             </div>
           </button>
         `
         )
         .join('');
+
+      cardsGridEl.querySelectorAll('button[data-tox-id]').forEach((cardBtn) => {
+        cardBtn.addEventListener('click', () => {
+          const selected = TOXINDROMES.find((t) => t.id === cardBtn.dataset.toxId);
+          if (selected) openModal(selected);
+        });
+      });
     }
 
     // =========================================================================
-    // MODAL DE DETALHES E ABAS INTERATIVAS
+    // MODAL INTERATIVO COM 5 ABAS
     // =========================================================================
-
-    function openModal(id) {
-      const tox = TOXINDROMES.find((t) => t.id === id);
-      if (!tox) return;
-
-      selectedTox = tox;
+    function openModal(tox) {
+      activeToxindrome = tox;
       activeTab = 'vitais';
 
-      modalTitle.textContent = tox.nome;
-      modalBadge.className = `inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md mb-1 ${tox.theme.badge}`;
-      modalIconBox.className = `w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${tox.theme.iconBg}`;
+      modalIconBox.className = `w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${tox.theme.iconBg} ${tox.theme.iconText}`;
       modalIconBox.innerHTML = tox.iconSvg;
 
+      modalBadge.className = `inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md mb-1 ${tox.theme.badgeBg} ${tox.theme.badgeText}`;
+      modalBadge.textContent = 'Toxíndrome';
+      modalTitle.textContent = tox.nome;
+
       renderModalTabs();
-      renderModalTabContent();
+      renderModalTabPanel();
 
       detailModal.classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
@@ -762,10 +888,10 @@
     function closeModal() {
       detailModal.classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
-      selectedTox = null;
     }
 
     function renderModalTabs() {
+      if (!activeToxindrome) return;
       modalTabsEl.innerHTML = MODAL_TABS.map((tab) => {
         const isActive = activeTab === tab.id;
         return `
@@ -774,40 +900,45 @@
             role="tab"
             aria-selected="${isActive}"
             data-tab="${tab.id}"
-            class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${
+            class="shrink-0 px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 transition-colors ${
               isActive
-                ? 'border-blue-600 text-blue-700 bg-white rounded-t-xl'
-                : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100/70 rounded-t-xl'
+                ? activeToxindrome.theme.tabActive
+                : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100/70'
             }"
           >
             ${tab.label}
           </button>
         `;
       }).join('');
+
+      modalTabsEl.querySelectorAll('button[data-tab]').forEach((tabBtn) => {
+        tabBtn.addEventListener('click', () => {
+          activeTab = tabBtn.dataset.tab;
+          renderModalTabs();
+          renderModalTabPanel();
+        });
+      });
     }
 
-    function renderModalTabContent() {
-      if (!selectedTox) return;
-      const t = selectedTox;
+    function renderModalTabPanel() {
+      if (!activeToxindrome) return;
+      const tox = activeToxindrome;
 
       if (activeTab === 'vitais') {
+        const items = splitItems(tox.sinaisVitais);
         modalTabPanelEl.innerHTML = `
           <div class="space-y-4">
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Resumo dos Sinais Vitais</span>
-              <p class="text-sm sm:text-base font-semibold text-slate-800">${t.sinaisVitais}</p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Resumo de Sinais Vitais</p>
+              <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">${tox.sinaisVitais}</p>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${t.vitalsParsed
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${items
                 .map(
-                  (v) => `
-                  <div class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-white shadow-sm">
-                    ${renderVitalTrendBadge(v.trend, v.tone)}
-                    <div>
-                      <span class="text-xs font-medium text-slate-500 block">${v.label}</span>
-                      <span class="text-sm font-bold text-slate-900">${v.value}</span>
-                    </div>
+                  (item) => `
+                  <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full ${tox.theme.accentBar} shrink-0"></span>
+                    <span class="text-sm font-medium text-slate-800 capitalize">${item}</span>
                   </div>
                 `
                 )
@@ -815,80 +946,46 @@
             </div>
           </div>
         `;
-      } else if (activeTab === 'pupilas') {
+        return;
+      }
+
+      if (activeTab === 'pupilas') {
         modalTabPanelEl.innerHTML = `
           <div class="space-y-4">
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Descrição Completa</span>
-              <p class="text-sm sm:text-base font-semibold text-slate-800">${t.pupilasEPele}</p>
-            </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <!-- Card Anatômico da Pupila -->
-              <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 flex flex-col items-center justify-center text-center">
-                <div class="mb-2">
-                  ${renderPupilSvg(t.pupilType)}
-                </div>
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Padrão Pupilar</span>
-                <p class="text-sm font-bold text-slate-900">${t.pupilLabel}</p>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+                ${getPupilIllustration(tox.pupilType)}
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-2">Pupilas</p>
+                <p class="text-sm font-bold text-slate-900 mt-0.5">${tox.resumoPupila}</p>
               </div>
-
-              <!-- Card Visual da Pele -->
-              ${renderSkinIllustration(t.skinType)}
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+                ${getSkinIllustration(tox.skinType)}
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mt-2">Pele</p>
+                <p class="text-sm font-bold text-slate-900 mt-0.5">${tox.resumoPele}</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Descrição Completa</p>
+              <p class="text-sm text-slate-800 font-medium leading-relaxed">${tox.pupilasEPele}</p>
             </div>
           </div>
         `;
-      } else if (activeTab === 'clinicos') {
-        const listItems = t.sinaisClinicos
-          .replace(/\.$/, '')
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean);
+        return;
+      }
 
+      if (activeTab === 'clinicos') {
+        const items = splitItems(tox.sinaisClinicos);
         modalTabPanelEl.innerHTML = `
           <div class="space-y-4">
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Quadro Clínico Principal</span>
-              <p class="text-sm text-slate-700 leading-relaxed">${t.sinaisClinicos}</p>
-            </div>
-
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${listItems
-                .map(
-                  (sig) => `
-                  <li class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-white">
-                    <span class="w-5 h-5 rounded-full ${t.theme.iconBg} flex items-center justify-center shrink-0 mt-0.5">
-                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </span>
-                    <span class="text-sm font-medium text-slate-800 capitalize">${sig}</span>
-                  </li>
-                `
-                )
-                .join('')}
-            </ul>
-          </div>
-        `;
-      } else if (activeTab === 'agentes') {
-        const agentTags = t.agentes
-          .replace(/\.$/, '')
-          .split(',')
-          .map((a) => a.trim())
-          .filter(Boolean);
-
-        modalTabPanelEl.innerHTML = `
-          <div class="space-y-4">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Agentes e Substâncias Mais Associados</p>
+            <p class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              ${tox.sinaisClinicos}
+            </p>
             <div class="flex flex-wrap gap-2">
-              ${agentTags
+              ${items
                 .map(
-                  (agent) => `
-                  <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border ${t.theme.accentBg} ${t.theme.accentText} ${t.theme.accentBorder}">
-                    <svg class="w-4 h-4 opacity-75" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                    </svg>
-                    ${agent}
+                  (item) => `
+                  <span class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium ${tox.theme.badgeBg} ${tox.theme.badgeText}">
+                    ${item}
                   </span>
                 `
                 )
@@ -896,42 +993,60 @@
             </div>
           </div>
         `;
-      } else if (activeTab === 'antidoto') {
+        return;
+      }
+
+      if (activeTab === 'agentes') {
+        const items = splitItems(tox.agentes);
         modalTabPanelEl.innerHTML = `
           <div class="space-y-4">
-            <!-- Bloco de Protocolo de Emergência -->
-            <div class="rounded-2xl border-2 border-emerald-500/30 bg-emerald-50/70 p-5 shadow-sm">
-              <div class="flex items-center gap-2.5 mb-3">
-                <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
-                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
-                </div>
-                <div>
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 block">Protocolo de Manejo</span>
-                  <h3 class="text-base font-bold text-slate-900">Antídoto / Conduta Específica</h3>
-                </div>
-              </div>
-              <p class="text-base sm:text-lg font-bold text-emerald-950 leading-relaxed bg-white/80 p-4 rounded-xl border border-emerald-200">
-                ${t.antidoto}
-              </p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Principais Agentes Envolvidos</p>
+              <p class="text-sm font-semibold text-slate-900 leading-relaxed">${tox.agentes}</p>
             </div>
-
-            <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
-              <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>Priorize sempre a estabilização inicial (ABCDE), monitorização contínua e contato com o Centro de Informação e Assistência Toxicológica (CIATox) quando indicado.</span>
-            </div>
+            <ul class="space-y-2">
+              ${items
+                .map(
+                  (item) => `
+                  <li class="flex items-center gap-2.5 p-3 rounded-2xl bg-white border border-slate-200 text-sm text-slate-800 font-medium">
+                    <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>${item}</span>
+                  </li>
+                `
+                )
+                .join('')}
+            </ul>
           </div>
         `;
+        return;
       }
+
+      // Aba Antídoto / Manejo Específico
+      modalTabPanelEl.innerHTML = `
+        <div class="space-y-4">
+          <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 shadow-sm">
+            <div class="flex items-center gap-2 text-emerald-800 font-bold text-xs uppercase tracking-wider mb-2">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              Antídoto / Manejo Específico
+            </div>
+            <p class="text-base font-bold text-emerald-950 leading-relaxed">
+              ${tox.antidoto}
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+            <strong>Lembrete clínico:</strong> Priorize sempre a estabilização inicial (ABCDE — vias aéreas, ventilação, circulação, glicemia capilar e monitorização contínua) e acione o CIATox de referência em casos moderados a graves.
+          </div>
+        </div>
+      `;
     }
 
     // =========================================================================
-    // EVENTOS E INICIALIZAÇÃO
+    // EVENTOS DE BUSCA E MODAL DE DETALHES
     // =========================================================================
-
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value;
       clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
@@ -942,16 +1057,8 @@
       searchQuery = '';
       searchInput.value = '';
       clearSearchBtn.classList.add('hidden');
+      renderCards();
       searchInput.focus();
-      renderCards();
-    });
-
-    filterPillsEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-filter]');
-      if (!btn) return;
-      activeFilter = btn.dataset.filter;
-      renderFilterPills();
-      renderCards();
     });
 
     resetFiltersBtn.addEventListener('click', () => {
@@ -963,35 +1070,132 @@
       renderCards();
     });
 
-    cardsGridEl.addEventListener('click', (e) => {
-      const card = e.target.closest('.tox-card');
-      if (!card) return;
-      openModal(card.dataset.id);
-    });
-
-    modalTabsEl.addEventListener('click', (e) => {
-      const tabBtn = e.target.closest('button[data-tab]');
-      if (!tabBtn) return;
-      activeTab = tabBtn.dataset.tab;
-      renderModalTabs();
-      renderModalTabContent();
-    });
-
     closeModalBtn.addEventListener('click', closeModal);
-
-    // Fechar ao clicar no fundo escuro do modal
     detailModal.addEventListener('click', (e) => {
       if (e.target === detailModal) closeModal();
     });
 
-    // Fechar com a tecla Escape
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !detailModal.classList.contains('hidden')) {
-        closeModal();
+    // =========================================================================
+    // PWA: GERAÇÃO DE ÍCONES PNG (CANVAS), MANIFEST DINÂMICO E BOTÃO INSTALAR
+    // =========================================================================
+    const APP_ICON_SVG_DATA =
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23139d49'/%3E%3Cstop offset='100%25' stop-color='%23045734'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='250' cy='96' r='22'/%3E%3Cpath d='M242 114h16l-3 288h-10z'/%3E%3Cpath d='M238 158c-52 0-108-22-148-50 18 32 42 54 68 64-24 2-46-2-64-10 22 26 52 44 84 48-20 4-38 4-54 0 26 22 68 32 114 20z'/%3E%3Cpath d='M262 158c52 0 108-22 148-50-18 32-42 54-68 64 24 2 46-2 64-10-22 26-52 44-84 48 20 4 38 4 54 0-26 22-68 32-114 20z'/%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='20' stroke-linecap='round' d='M218 232c-26 14-26 52 32 68 58 16 58 58 0 78-22 8-42 4-50-6'/%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='20' stroke-linecap='round' d='M282 232c26 14 26 52-32 68-58 16-58 58 0 78 22 8 42 4 50-6'/%3E%3C/g%3E%3Cg transform='translate(352 390) rotate(-42)'%3E%3Crect x='-96' y='-46' width='192' height='92' rx='46' fill='%23045232'/%3E%3Crect x='-84' y='-34' width='168' height='68' rx='34' fill='%23ffffff'/%3E%3Cpath d='M0-34h50a34 34 0 010 68H0z' fill='%23fcd34d'/%3E%3Crect x='-4' y='-34' width='8' height='68' fill='%23045232'/%3E%3Cline x1='-64' y1='10' x2='-24' y2='10' stroke='%23d1fae5' stroke-width='8' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E";
+
+    function renderIconDataUrlFromImage(img, size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, size, size);
+      return canvas.toDataURL('image/png');
+    }
+
+    function applyPwaManifest(icon180, icon192, icon512) {
+      // Apple Touch Icon para iOS
+      const appleLink = document.createElement('link');
+      appleLink.rel = 'apple-touch-icon';
+      appleLink.sizes = '180x180';
+      appleLink.href = icon180;
+      document.head.appendChild(appleLink);
+
+      // Manifest PWA dinâmico
+      const manifest = {
+        name: 'Guia Rápido de Toxíndromes',
+        short_name: 'Guia Rápido',
+        start_url: window.location.href,
+        display: 'standalone',
+        background_color: '#f8fafc',
+        theme_color: '#059669',
+        icons: [
+          { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+        ],
+      };
+
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href =
+        'data:application/manifest+json;charset=utf-8,' +
+        encodeURIComponent(JSON.stringify(manifest));
+      document.head.appendChild(manifestLink);
+    }
+
+    function setupPwaAssets() {
+      try {
+        // Prioriza o arquivo icon-512.png se estiver hospedado na mesma pasta (GitHub Pages);
+        // caso contrário, renderiza a réplica vetorial SVG em PNG para o PWA/atalho.
+        const img = new Image();
+        img.onload = () => {
+          applyPwaManifest(
+            renderIconDataUrlFromImage(img, 180),
+            renderIconDataUrlFromImage(img, 192),
+            renderIconDataUrlFromImage(img, 512)
+          );
+        };
+        img.onerror = () => {
+          const fallbackImg = new Image();
+          fallbackImg.onload = () => {
+            applyPwaManifest(
+              renderIconDataUrlFromImage(fallbackImg, 180),
+              renderIconDataUrlFromImage(fallbackImg, 192),
+              renderIconDataUrlFromImage(fallbackImg, 512)
+            );
+          };
+          fallbackImg.src = APP_ICON_SVG_DATA;
+        };
+        img.src = 'icon-512.png';
+      } catch (err) {
+        console.warn('Não foi possível gerar os recursos PWA dinamicamente:', err);
+      }
+    }
+
+    let deferredInstallPrompt = null;
+    const installAppBtn = document.getElementById('installAppBtn');
+    const installModal = document.getElementById('installModal');
+    const closeInstallModalBtn = document.getElementById('closeInstallModalBtn');
+    const confirmInstallModalBtn = document.getElementById('confirmInstallModalBtn');
+
+    function openInstallModal() {
+      installModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeInstallModal() {
+      installModal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    installAppBtn.addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        openInstallModal();
       }
     });
 
-    // Inicializa a interface
+    closeInstallModalBtn.addEventListener('click', closeInstallModal);
+    confirmInstallModalBtn.addEventListener('click', closeInstallModal);
+    installModal.addEventListener('click', (e) => {
+      if (e.target === installModal) closeInstallModal();
+    });
+
+    // Fechar modais com a tecla Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!detailModal.classList.contains('hidden')) closeModal();
+        if (!installModal.classList.contains('hidden')) closeInstallModal();
+      }
+    });
+
+    // Inicializa a interface e os recursos PWA
+    setupPwaAssets();
     renderFilterPills();
     renderCards();
   </script>
